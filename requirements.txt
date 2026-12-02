@@ -1,4 +1,4 @@
-# Dependências para desenvolvimento local (o deploy usa analista/requirements.txt)
+# Local development dependencies (deployment uses analyst/requirements.txt)
 google-adk
 google-cloud-bigquery
 numpy
