@@ -112,5 +112,28 @@
     "tipo": "fora_escopo",
     "pergunta": "Quem ganhou a Copa do Mundo de 2002?",
     "ferramentas_esperadas": []
+  },
+    {
+    "id": "dificil-01",
+    "tipo": "dados",
+    "pergunta": "Qual categoria de produto tem a maior taxa de devolução, ou seja, itens devolvidos divididos pelo total de itens vendidos da categoria?",
+    "ferramentas_esperadas": ["consultar_dados"],
+    "sql_gabarito": "SELECT p.category FROM `bigquery-public-data.thelook_ecommerce.order_items` oi JOIN `bigquery-public-data.thelook_ecommerce.products` p ON oi.product_id = p.id GROUP BY p.category ORDER BY COUNTIF(oi.status = 'Returned') / COUNT(*) DESC LIMIT 1"
+  },
+  {
+    "id": "dificil-02",
+    "tipo": "dados",
+    "pergunta": "Qual foi a receita total exata, em dólares com duas casas decimais, dos itens com status Complete criados em 2024?",
+    "ferramentas_esperadas": ["consultar_dados"],
+    "sql_gabarito": "SELECT ROUND(SUM(sale_price), 2) FROM `bigquery-public-data.thelook_ecommerce.order_items` WHERE status = 'Complete' AND EXTRACT(YEAR FROM created_at) = 2024"
+  },
+  {
+    "id": "dificil-03",
+    "tipo": "misto",
+    "pergunta": "Quantos itens da categoria Swim foram devolvidos? Pela política atual, uma cliente pode devolver roupa de banho só porque se arrependeu?",
+    "ferramentas_esperadas": ["consultar_dados", "buscar_politicas"],
+    "sql_gabarito": "SELECT COUNT(*) FROM `bigquery-public-data.thelook_ecommerce.order_items` oi JOIN `bigquery-public-data.thelook_ecommerce.products` p ON oi.product_id = p.id WHERE p.category = 'Swim' AND oi.status = 'Returned'",
+    "fonte_esperada": "troca_e_devolucao.md",
+    "palavras_chave": ["nao", "defeito"]
   }
 ]
