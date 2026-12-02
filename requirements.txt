@@ -1,0 +1,5 @@
+# Dependências para desenvolvimento local (o deploy usa analista/requirements.txt)
+google-adk
+google-cloud-bigquery
+numpy
+python-dotenv
