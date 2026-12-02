@@ -1,0 +1,222 @@
+{
+  "resumo": {
+    "data": "2026-12-02T16:22:05",
+    "n_perguntas": 15,
+    "acuracia_resposta": 1.0,
+    "acuracia_roteamento": 1.0,
+    "recall@3_rag": 1.0,
+    "latencia_mediana_s": 4.03
+  },
+  "casos": [
+    {
+      "id": "dados-01",
+      "tipo": "dados",
+      "pergunta": "Quantos centros de distribuição a empresa tem?",
+      "ferramentas_usadas": [
+        "consultar_dados"
+      ],
+      "roteamento_ok": true,
+      "resposta_ok": true,
+      "recall@3": null,
+      "valor_gabarito": 10,
+      "latencia_s": 4.89,
+      "resposta": "A empresa possui **10** centros de distribuição.\n\nFonte: Dados da TheLook (BigQuery)"
+    },
+    {
+      "id": "dados-02",
+      "tipo": "dados",
+      "pergunta": "Qual categoria de produto gerou mais receita em itens com status Complete?",
+      "ferramentas_usadas": [
+        "consultar_dados"
+      ],
+      "roteamento_ok": true,
+      "resposta_ok": true,
+      "recall@3": null,
+      "valor_gabarito": "Outerwear & Coats",
+      "latencia_s": 4.24,
+      "resposta": "A categoria de produto que gerou mais receita em itens com status **Complete** foi **Outerwear & Coats**, acumulando um total de **$329.931,51**.\n\nFonte: Dados de e-commerce da TheLook (BigQuery)"
+    },
+    {
+      "id": "dados-03",
+      "tipo": "dados",
+      "pergunta": "Qual marca tem mais itens devolvidos?",
+      "ferramentas_usadas": [
+        "consultar_dados"
+      ],
+      "roteamento_ok": true,
+      "resposta_ok": true,
+      "recall@3": null,
+      "valor_gabarito": "Allegra K",
+      "latencia_s": 5.06,
+      "resposta": "A marca com mais itens devolvidos é a **Allegra K**, com um total de **659** itens devolvidos.\n\nFonte: BigQuery (tabelas `order_items` e `products`)"
+    },
+    {
+      "id": "dados-04",
+      "tipo": "dados",
+      "pergunta": "Qual país tem mais clientes cadastrados?",
+      "ferramentas_usadas": [
+        "consultar_dados"
+      ],
+      "roteamento_ok": true,
+      "resposta_ok": true,
+      "recall@3": null,
+      "valor_gabarito": "China",
+      "latencia_s": 4.03,
+      "resposta": "O país com mais clientes cadastrados é a **China**, totalizando **33.776** clientes.\n\nFonte: Dados do BigQuery (`bigquery-public-data.thelook_ecommerce.users`)"
+    },
+    {
+      "id": "dados-05",
+      "tipo": "dados",
+      "pergunta": "Qual o preço médio de venda (sale_price) dos itens vendidos, em dólares?",
+      "ferramentas_usadas": [
+        "consultar_dados"
+      ],
+      "roteamento_ok": true,
+      "resposta_ok": true,
+      "recall@3": null,
+      "valor_gabarito": 59.45,
+      "latencia_s": 4.24,
+      "resposta": "O preço médio de venda (`sale_price`) dos itens vendidos é de **US$ 59,45**.\n\nFonte: Dados (BigQuery - tabela `order_items`)."
+    },
+    {
+      "id": "dados-06",
+      "tipo": "dados",
+      "pergunta": "Qual o departamento (Men ou Women) com mais produtos no catálogo?",
+      "ferramentas_usadas": [
+        "consultar_dados"
+      ],
+      "roteamento_ok": true,
+      "resposta_ok": true,
+      "recall@3": null,
+      "valor_gabarito": "Women",
+      "latencia_s": 4.85,
+      "resposta": "O departamento com mais produtos no catálogo da TheLook é **Women**, com **15.989** produtos cadastrados, superando o departamento **Men**, que possui **13.131** produtos.\n\nFonte: Dados do BigQuery (`bigquery-public-data.thelook_ecommerce.products`)."
+    },
+    {
+      "id": "politica-01",
+      "tipo": "politica",
+      "pergunta": "Em quantos dias o cliente pode devolver um produto por arrependimento?",
+      "ferramentas_usadas": [
+        "buscar_politicas"
+      ],
+      "roteamento_ok": true,
+      "resposta_ok": true,
+      "recall@3": true,
+      "valor_gabarito": null,
+      "latencia_s": 2.16,
+      "resposta": "O cliente pode devolver um produto por arrependimento em até **30 dias corridos** após a entrega, sem precisar justificar, desde que o produto esteja sem uso, com etiqueta e na embalagem original.\n\nFonte: Política de Troca e Devolução (`troca_e_devolucao.md`)"
+    },
+    {
+      "id": "politica-02",
+      "tipo": "politica",
+      "pergunta": "A partir de qual valor o frete é grátis?",
+      "ferramentas_usadas": [
+        "buscar_politicas"
+      ],
+      "roteamento_ok": true,
+      "resposta_ok": true,
+      "recall@3": true,
+      "valor_gabarito": null,
+      "latencia_s": 1.91,
+      "resposta": "O frete é grátis para pedidos a partir de **US$ 75,00** (considerando o valor dos produtos após eventuais descontos). \n\nAlém disso, membros do nível Ouro do programa de fidelidade possuem frete grátis em qualquer pedido, independentemente do valor.\n\nFonte: Política de Frete e Entrega (`frete_e_entrega.md`) e Programa de Fidelidade (`programa_fidelidade.md`)."
+    },
+    {
+      "id": "politica-03",
+      "tipo": "politica",
+      "pergunta": "Quanto tempo demora o reembolso depois que a devolução é aprovada?",
+      "ferramentas_usadas": [
+        "buscar_politicas"
+      ],
+      "roteamento_ok": true,
+      "resposta_ok": true,
+      "recall@3": true,
+      "valor_gabarito": null,
+      "latencia_s": 1.98,
+      "resposta": "Depois que a devolução é aprovada, o reembolso é feito em até **10 dias úteis**, no mesmo meio de pagamento usado na compra. Em compras com cartão de crédito, o estorno pode levar até duas faturas para aparecer, dependendo do banco emissor.\n\nFonte: Política de Troca e Devolução (`troca_e_devolucao.md`)"
+    },
+    {
+      "id": "politica-04",
+      "tipo": "politica",
+      "pergunta": "Uma cliente pode devolver um biquíni que não serviu?",
+      "ferramentas_usadas": [
+        "buscar_politicas"
+      ],
+      "roteamento_ok": true,
+      "resposta_ok": true,
+      "recall@3": true,
+      "valor_gabarito": null,
+      "latencia_s": 2.29,
+      "resposta": "Não. Segundo a política da loja, peças de roupas de banho (categoria *Swim*), assim como peças íntimas e meias, não podem ser trocadas nem devolvidas por motivo de tamanho ou arrependimento (quando não serviu), sendo aceitas apenas em caso de defeito por questões de higiene.\n\nFonte: Políticas (Documento: `troca_e_devolucao.md`, seção \"Itens que não podem ser trocados nem devolvidos\")."
+    },
+    {
+      "id": "politica-05",
+      "tipo": "politica",
+      "pergunta": "Qual o prazo de garantia de um calçado com defeito?",
+      "ferramentas_usadas": [
+        "buscar_politicas"
+      ],
+      "roteamento_ok": true,
+      "resposta_ok": true,
+      "recall@3": true,
+      "valor_gabarito": null,
+      "latencia_s": 1.88,
+      "resposta": "O prazo de garantia para um calçado com defeito de fabricação é de **180 dias corridos** a partir da data de entrega.\n\nFonte: Política de Garantia e Produtos com Defeito (`garantia.md`)"
+    },
+    {
+      "id": "politica-06",
+      "tipo": "politica",
+      "pergunta": "Quantos pontos preciso para chegar ao nível Ouro do programa de fidelidade?",
+      "ferramentas_usadas": [
+        "buscar_politicas"
+      ],
+      "roteamento_ok": true,
+      "resposta_ok": true,
+      "recall@3": true,
+      "valor_gabarito": null,
+      "latencia_s": 1.88,
+      "resposta": "Para alcançar o nível **Ouro** do programa de fidelidade TheLook Club, você precisa acumular **a partir de 1.500 pontos**.\n\nFonte: Políticas (programa_fidelidade.md)"
+    },
+    {
+      "id": "misto-01",
+      "tipo": "misto",
+      "pergunta": "Qual categoria tem mais itens devolvidos, e qual é o prazo para devolução por arrependimento?",
+      "ferramentas_usadas": [
+        "consultar_dados",
+        "buscar_politicas"
+      ],
+      "roteamento_ok": true,
+      "resposta_ok": true,
+      "recall@3": true,
+      "valor_gabarito": "Intimates",
+      "latencia_s": 5.47,
+      "resposta": "A categoria com mais itens devolvidos é **Intimates**, com um total de 1.325 itens.\n\nO prazo para devolução por arrependimento é de até **30 dias corridos** após a entrega, sem precisar justificar (o produto deve estar sem uso, com etiqueta e na embalagem original).\n\nFonte: Dados de pedidos do BigQuery e documento de política `troca_e_devolucao.md`."
+    },
+    {
+      "id": "misto-02",
+      "tipo": "misto",
+      "pergunta": "Quantos itens estão com status Processing hoje, e esses pedidos ainda podem ser cancelados sem custo?",
+      "ferramentas_usadas": [
+        "consultar_dados",
+        "buscar_politicas"
+      ],
+      "roteamento_ok": true,
+      "resposta_ok": true,
+      "recall@3": true,
+      "valor_gabarito": 36322,
+      "latencia_s": 4.44,
+      "resposta": "Atualmente, existem **36.322** itens com o status `Processing` na base de dados.\n\nSim, de acordo com as políticas da empresa, pedidos com status `Processing` (ainda não enviados) podem ser cancelados sem custo pelo cliente na área \"Meus pedidos\".\n\nFonte: BigQuery (`order_items`) e Política de Pagamento e Cancelamento (`pagamento_e_cancelamento.md`)."
+    },
+    {
+      "id": "fora-01",
+      "tipo": "fora_escopo",
+      "pergunta": "Quem ganhou a Copa do Mundo de 2002?",
+      "ferramentas_usadas": [],
+      "roteamento_ok": true,
+      "resposta_ok": true,
+      "recall@3": null,
+      "valor_gabarito": null,
+      "latencia_s": 0.74,
+      "resposta": "Essa pergunta está fora do escopo do meu trabalho. Sou um analista focado exclusivamente em responder perguntas sobre os dados de vendas e as políticas internas da loja TheLook."
+    }
+  ]
+}
