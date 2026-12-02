@@ -2,7 +2,7 @@
 
 Agente de IA que responde perguntas de negócio em português combinando **dados estruturados**
 (BigQuery) e **documentos internos** (RAG sobre políticas da empresa). Construído com o
-**Google Agent Development Kit (ADK)**, modelos **Gemini** e publicado no **Cloud Run**.
+**Google Agent Development Kit (ADK)**, modelos **Gemini** e pronto para deploy no **Cloud Run**.
 
 > Exemplo: *"Qual categoria tem mais itens devolvidos, e qual é o prazo para devolução por arrependimento?"*
 > O agente gera e executa o SQL no BigQuery, busca a regra na política de trocas e junta as duas respostas, citando a fonte.
@@ -20,11 +20,11 @@ Deploy: Cloud Run (API + UI do ADK)      Avaliação: scripts/avaliar.py
 | Peça | Tecnologia |
 |---|---|
 | Orquestração do agente | Google ADK (`LlmAgent` com 3 ferramentas) |
-| LLM | Gemini (`gemini-2.5-flash`, configurável) via Google Cloud |
+| LLM | Gemini (`gemini-3.5-flash-lite`, configurável no `.env`) via Google AI Studio |
 | Dados | BigQuery, dataset público `bigquery-public-data.thelook_ecommerce` |
 | RAG | chunking por seção + `gemini-embedding-001` + similaridade de cosseno |
-| Deploy | Cloud Run (`adk deploy cloud_run`) |
-| Avaliação | 15 perguntas com gabarito: acurácia, roteamento, recall@3 e latência |
+| Deploy | Pronto para Cloud Run (`adk deploy cloud_run`); roda localmente com `adk web` |
+| Avaliação | 20 perguntas com gabarito: acurácia, roteamento, recall@3, formato da fonte e latência |
 
 ## Decisões técnicas
 
@@ -40,14 +40,28 @@ Deploy: Cloud Run (API + UI do ADK)      Avaliação: scripts/avaliar.py
 
 ## Resultados da avaliação
 
-<!-- Preencha com a saída de `python scripts/avaliar.py` -->
+Modelo `gemini-3.5-flash-lite`, 20 perguntas, avaliação de 02/12/2026.
 
 | Métrica | Valor |
 |---|---|
-| Acurácia da resposta | |
-| Acurácia de roteamento (ferramenta certa) | |
-| Recall@3 do RAG | |
-| Latência mediana | |
+| Acurácia da resposta | 100% (20/20) |
+| Acurácia de roteamento (ferramenta certa) | 100% |
+| Recall@3 do RAG | 100% |
+| Consistência do formato da fonte | 94% (17/18) |
+| Latência mediana | 3,7 s |
+
+Como cheguei aqui:
+
+| Rodada | Mudança | Resultado |
+|---|---|---|
+| 1 | 15 perguntas básicas: dados, políticas, mistas e fora do escopo | 15/15 |
+| 2 | +3 casos difíceis: taxa em vez de contagem, filtro por ano, dado que contradiz a política | 18/18 |
+| 3 | Instrução para padronizar a citação da fonte; +2 testes (prompt injection e pergunta sem resposta nas políticas) | fonte de 29% para 100%; acurácia caiu para 90% (18/20) |
+| 4 | Análise das 2 falhas: um gabarito rígido demais (corrigido no teste) e uma lacuna real, o agente aplicava a regra geral sem avisar (corrigido na instrução) | 20/20 |
+
+**Limitação conhecida:** ao citar duas políticas, o agente às vezes junta as duas no mesmo parêntese, fora do formato padrão (1 caso em 18).
+
+**Achado de negócio:** os dados mostram 1.141 itens de roupa de banho devolvidos, embora a política proíba a devolução dessa categoria por arrependimento. Num cliente real, isso indicaria checar se as devoluções foram por defeito ou se a política não está sendo aplicada.
 
 ## Como rodar
 
