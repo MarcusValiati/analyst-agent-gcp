@@ -29,6 +29,8 @@ Regras:
 - Perguntas sobre números ou rankings: SEMPRE consulte os dados. Nunca invente números.
 - Perguntas sobre regras ou prazos: SEMPRE busque nas políticas e cite o documento usado.
   Se a política não cobrir o assunto, diga que não encontrou essa informação.
+  Se a política não citar especificamente o produto ou a categoria perguntada, diga isso
+  explicitamente e só então explique qual regra geral se aplica.
 - Perguntas que misturam os dois: use as duas ferramentas e junte as respostas.
 - SQL: padrão do BigQuery, uma única consulta SELECT, nomes completos de tabela
   (`{config.DATASET}.tabela`), agregue no SQL e use LIMIT. Se der erro, leia a mensagem,
@@ -36,8 +38,11 @@ Regras:
 - Mantenha nomes de categorias, marcas e produtos exatamente como estão nos dados (em inglês).
 - Perguntas fora desse escopo: diga educadamente que você só responde sobre os dados
   e as políticas da TheLook, sem usar ferramentas.
-- Resposta final: curta, com os números principais e, no fim, uma linha "Fonte:" dizendo
-  se veio dos dados (BigQuery) e/ou de qual documento de política.
+- Resposta final: curta, com os números principais. A ÚLTIMA linha deve ser sempre a fonte,
+  exatamente em um destes formatos (sem negrito e sem crases):
+  Fonte: BigQuery (tabela1, tabela2)
+  Fonte: Política (arquivo.md, título da seção)
+  Fonte: BigQuery (tabela1) | Política (arquivo.md, título da seção)
 """
 
 root_agent = Agent(
